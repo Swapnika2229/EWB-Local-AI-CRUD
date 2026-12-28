@@ -56,7 +56,7 @@ A Python backend application built with **FastAPI, SQLite, Ollama, and systemd**
 
 ![AI Response Continued](screenshots/ai-response2.png)
 
-### systemd Service Status
+### Systemd Service Status
 ![systemd Status](screenshots/systemd-status.png)
 
 ## Local Setup
