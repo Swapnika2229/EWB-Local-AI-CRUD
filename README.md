@@ -16,8 +16,8 @@ A Python backend application built with **FastAPI, SQLite, Ollama, and systemd**
 
 - Python
 - FastAPI
+- Pydantic
 - SQLite
-- SQLAlchemy
 - Ollama
 - Llama 3.2
 - Uvicorn
@@ -43,13 +43,29 @@ A Python backend application built with **FastAPI, SQLite, Ollama, and systemd**
 | POST | `/ai/ask` | Ask a question to the local Llama model |
 | GET | `/ai/history` | Retrieve saved AI question and answer history |
 
+## Project Screenshots
+
+### Swagger API Documentation
+![Swagger UI](screenshots/swagger-ui.png)
+
+### Student CRUD Testing
+![CRUD Testing](screenshots/crud-testing.png)
+
+### AI Response
+![AI Response](screenshots/ai-response.png)
+
+![AI Response Continued](screenshots/ai-response2.png)
+
+### systemd Service Status
+![systemd Status](screenshots/systemd-status.png)
+
 ## Local Setup
 
 ### 1. Clone the repository
 
 ```bash
-git clone https://github.com/YOUR-GITHUB-USERNAME/YOUR-REPOSITORY-NAME.git
-cd YOUR-REPOSITORY-NAME
+git clone https://github.com/Swapnika2229/EWB-Local-AI-CRUD.git
+cd EWB-Local-AI-CRUD
 ```
 
 ### 2. Create a Python virtual environment
@@ -60,12 +76,14 @@ python -m venv venv
 
 Activate it:
 
-**Windows:**
+**Windows PowerShell:**
+
 ```powershell
 .\venv\Scripts\Activate.ps1
 ```
 
-**Linux:**
+**Linux / WSL Ubuntu:**
+
 ```bash
 source venv/bin/activate
 ```
@@ -73,7 +91,7 @@ source venv/bin/activate
 ### 3. Install dependencies
 
 ```bash
-pip install fastapi uvicorn sqlalchemy requests
+python -m pip install -r requirements.txt
 ```
 
 ### 4. Install and run Ollama
@@ -82,7 +100,7 @@ Download Ollama from:
 
 https://ollama.com/
 
-Download the Llama 3.2 model:
+Pull the Llama 3.2 model:
 
 ```bash
 ollama pull llama3.2
@@ -96,7 +114,9 @@ ollama run llama3.2
 
 ### 5. Configure Ollama connectivity
 
-Ensure that the FastAPI application can reach the Ollama server. Update the `OLLAMA_URL` setting in `main.py` to the correct Ollama API address for your environment.
+Ensure that the FastAPI application can reach the Ollama server.
+
+Update the `OLLAMA_URL` setting in `main.py` to the correct Ollama API address for your environment.
 
 The Ollama generation endpoint is:
 
@@ -114,16 +134,16 @@ uvicorn main:app --host 0.0.0.0 --port 8000
 
 Once the application is running, open:
 
-- Swagger UI: http://localhost:8000/docs
-- ReDoc: http://localhost:8000/redoc
+- **Swagger UI:** http://localhost:8000/docs
+- **ReDoc:** http://localhost:8000/redoc
 
 Use Swagger UI to test all CRUD and AI endpoints interactively.
 
 ## Running as a Linux systemd Service
 
-The application is configured to run as a Linux background service.
+The application can run as a Linux background service.
 
-Service name:
+**Service name:**
 
 ```text
 ewb-local-ai-crud.service
@@ -131,10 +151,27 @@ ewb-local-ai-crud.service
 
 Useful commands:
 
+Start the service:
+
 ```bash
 sudo systemctl start ewb-local-ai-crud.service
+```
+
+Stop the service:
+
+```bash
 sudo systemctl stop ewb-local-ai-crud.service
+```
+
+Restart the service:
+
+```bash
 sudo systemctl restart ewb-local-ai-crud.service
+```
+
+Check service status:
+
+```bash
 sudo systemctl status ewb-local-ai-crud.service
 ```
 
@@ -161,5 +198,4 @@ sudo journalctl -u ewb-local-ai-crud.service -n 30 --no-pager
 
 ## Project Purpose
 
-This project was developed as part of the EWB EduTech Python with AI Internship to demonstrate backend API development, local AI integration, database persistence, and Linux service deployment.
-
+This project was developed as part of the **EWB EduTech Python with AI Internship** to demonstrate backend API development, local AI integration, database persistence, and Linux service deployment.
