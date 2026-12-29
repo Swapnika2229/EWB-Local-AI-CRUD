@@ -1,201 +1,225 @@
-# Local AI-Powered CRUD API
+# EWB Local AI Powered CRUD API
 
-A Python backend application built with **FastAPI, SQLite, Ollama, and systemd**. This project provides RESTful CRUD operations for student records and integrates a locally running Llama 3.2 model to answer AI-powered questions. AI questions and responses are stored in the database for later retrieval.
+A Student Management CRUD API integrated with a Local AI assistant, developed as part of the EWB EduTech Python with AI Internship.
+
+The project combines FastAPI, SQLite, and Ollama to provide student record management and AI-powered question answering with a stored conversation history.
 
 ## Features
 
-- **REST API:** Create, read, update, and delete student records.
-- **Database Persistence:** Stores student data and AI conversation history using SQLite.
-- **Local AI Integration:** Uses Ollama with the Llama 3.2 model without requiring paid AI API keys.
-- **AI Question Endpoint:** Accepts questions and returns locally generated answers.
-- **AI History:** Stores and retrieves previous questions and answers.
-- **Swagger Documentation:** Interactive API documentation through FastAPI.
-- **Linux Background Service:** Runs FastAPI using systemd with automatic restart configuration.
+- **Student Management:** Create, read, update, and delete student records.
+- **REST API:** Built using FastAPI.
+- **Database Integration:** SQLite database for persistent storage.
+- **Local AI Integration:** Uses Ollama with the `llama3.2` model.
+- **AI Question Answering:** Submit questions to the local AI assistant.
+- **AI History:** Stores AI interactions for later retrieval.
+- **API Documentation:** Interactive Swagger UI.
+- **Error Handling:** Handles requests for nonexistent student records.
+- **Linux Service Deployment:** Configured using a systemd service in WSL.
 
-## Tech Stack
+## Technologies Used
 
-- Python
-- FastAPI
-- Pydantic
-- SQLite
-- Ollama
-- Llama 3.2
-- Uvicorn
-- Linux / WSL Ubuntu
-- systemd
+| Technology | Purpose |
+|---|---|
+| Python | Backend development |
+| FastAPI | REST API framework |
+| SQLite | Database |
+| Ollama | Local AI model runtime |
+| Llama 3.2 | AI language model |
+| Uvicorn | ASGI server |
+| Swagger UI | API testing and documentation |
+| WSL | Linux service environment |
+| systemd | API service management |
 
-## API Endpoints
+## Project Structure
 
-### Student CRUD
+```text
+EWB-Local-AI-CRUD/
+│
+├── main.py
+├── requirements.txt
+├── README.md
+├── .gitignore
+├── ewb-local-ai-crud.service
+├── students.db
+│
+├── screenshots/
+│   ├── swagger-ui.png
+│   ├── crud-testing.png
+│   ├── ai-response.png
+│   ├── ai-response2.png
+│   └── systemd-status.png
+│
+├── venv/
+└── venv-linux/
+```
 
-| Method | Endpoint | Description |
-|---|---|---|
-| GET | `/students` | Retrieve all students |
-| POST | `/students` | Create a student |
-| GET | `/students/{student_id}` | Retrieve a student by ID |
-| PUT | `/students/{student_id}` | Update a student |
-| DELETE | `/students/{student_id}` | Delete a student |
+## Installation and Setup
 
-### AI Endpoints
-
-| Method | Endpoint | Description |
-|---|---|---|
-| POST | `/ai/ask` | Ask a question to the local Llama model |
-| GET | `/ai/history` | Retrieve saved AI question and answer history |
-
-## Project Screenshots
-
-### Swagger API Documentation
-![Swagger UI](screenshots/swagger-ui.png)
-
-### Student CRUD Testing
-![CRUD Testing](screenshots/crud-testing.png)
-
-### AI Response
-![AI Response](screenshots/ai-response.png)
-
-![AI Response Continued](screenshots/ai-response2.png)
-
-### Systemd Service Status
-![systemd Status](screenshots/systemd-status.png)
-
-## Local Setup
-
-### 1. Clone the repository
+### 1. Clone the Repository
 
 ```bash
-git clone https://github.com/Swapnika2229/EWB-Local-AI-CRUD.git
+git clone https://github.com/YOUR-GITHUB-USERNAME/EWB-Local-AI-CRUD.git
 cd EWB-Local-AI-CRUD
 ```
 
-### 2. Create a Python virtual environment
+Replace `YOUR-GITHUB-USERNAME` with your GitHub username.
 
-```bash
+### 2. Create a Python Virtual Environment
+
+```powershell
 python -m venv venv
 ```
 
-Activate it:
-
-**Windows PowerShell:**
+Activate the environment:
 
 ```powershell
 .\venv\Scripts\Activate.ps1
 ```
 
-**Linux / WSL Ubuntu:**
+### 3. Install Dependencies
 
-```bash
-source venv/bin/activate
+```powershell
+pip install -r requirements.txt
 ```
 
-### 3. Install dependencies
+### 4. Run the API
 
-```bash
-python -m pip install -r requirements.txt
-```
-
-### 4. Install and run Ollama
-
-Download Ollama from:
-
-https://ollama.com/
-
-Pull the Llama 3.2 model:
-
-```bash
-ollama pull llama3.2
-```
-
-Run the model:
-
-```bash
-ollama run llama3.2
-```
-
-### 5. Configure Ollama connectivity
-
-Ensure that the FastAPI application can reach the Ollama server.
-
-Update the `OLLAMA_URL` setting in `main.py` to the correct Ollama API address for your environment.
-
-The Ollama generation endpoint is:
-
-```text
-/api/generate
-```
-
-### 6. Run the FastAPI application
-
-```bash
+```powershell
 uvicorn main:app --host 0.0.0.0 --port 8000
 ```
 
-## API Documentation
+### 5. Access the API
 
-Once the application is running, open:
+- API Root: http://localhost:8000/
+- Swagger UI: http://localhost:8000/docs
+- ReDoc: http://localhost:8000/redoc
 
-- **Swagger UI:** http://localhost:8000/docs
-- **ReDoc:** http://localhost:8000/redoc
+The Local AI functionality requires Ollama and the configured `llama3.2` model to be available.
 
-Use Swagger UI to test all CRUD and AI endpoints interactively.
+## API Endpoints
 
-## Running as a Linux systemd Service
+### Student Management
 
-The application can run as a Linux background service.
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | `/` | API root |
+| GET | `/students` | Retrieve all students |
+| POST | `/students` | Create a student |
+| GET | `/students/{student_id}` | Retrieve a student |
+| PUT | `/students/{student_id}` | Update a student |
+| DELETE | `/students/{student_id}` | Delete a student |
 
-**Service name:**
+### AI Assistant
+
+| Method | Endpoint | Description |
+|---|---|---|
+| POST | `/ai/ask` | Ask a question to the local AI assistant |
+| GET | `/ai/history` | Retrieve AI interaction history |
+
+## Testing and Validation
+
+The following API operations were tested successfully through Swagger UI:
+
+- Student creation
+- Student retrieval
+- Student updates
+- Student deletion
+- Retrieval of all students
+- AI question answering
+- AI interaction history retrieval
+- Error handling for nonexistent student IDs
+
+### Test Results
+
+| Test | Expected Result | Status |
+|---|---|---|
+| Create Student | HTTP 201 Created | Passed |
+| Read Student | HTTP 200 OK | Passed |
+| Update Student | HTTP 200 OK | Passed |
+| Retrieve Students | HTTP 200 OK | Passed |
+| Delete Student | HTTP 200 OK | Passed |
+| AI Question | HTTP 200 OK | Passed |
+| AI History | HTTP 200 OK | Passed |
+| Get Nonexistent Student | HTTP 404 Not Found | Passed |
+| Delete Nonexistent Student | HTTP 404 Not Found | Passed |
+
+## Screenshots
+
+### 1. Swagger UI – API Documentation
+
+![Swagger UI](screenshots/swagger-ui.png.png)
+
+### 2. Student CRUD Operations
+
+![Student CRUD Testing](screenshots/crud-testing.png.png)
+
+### 3. AI Assistant Responses
+
+![AI Assistant Response](screenshots/ai-response.png.png)
+
+![AI Assistant Response 2](screenshots/ai-response2.png.png)
+
+### 4. AI Interaction History
+
+![AI History](screenshots/ai-history.png.png)
+
+![AI History 2](screenshots/ai-history2.png.png)
+
+### 5. Error Handling
+
+![Error Handling](screenshots/error-handling.png.png)
+
+![Error Handling 2](screenshots/error-handling2.png.png)
+
+### 6. systemd Service Status
+
+![systemd Service Status](screenshots/systemd-status.png.png)
+
+
+## Deployment
+
+The application was configured as a Linux systemd service in WSL.
+
+Service name:
 
 ```text
 ewb-local-ai-crud.service
 ```
 
-Useful commands:
-
-Start the service:
-
-```bash
-sudo systemctl start ewb-local-ai-crud.service
-```
-
-Stop the service:
-
-```bash
-sudo systemctl stop ewb-local-ai-crud.service
-```
-
-Restart the service:
-
-```bash
-sudo systemctl restart ewb-local-ai-crud.service
-```
-
-Check service status:
+Useful service management commands:
 
 ```bash
 sudo systemctl status ewb-local-ai-crud.service
 ```
 
-Enable automatic startup:
-
 ```bash
-sudo systemctl enable ewb-local-ai-crud.service
+sudo systemctl restart ewb-local-ai-crud.service
 ```
 
-View service logs:
-
 ```bash
-sudo journalctl -u ewb-local-ai-crud.service -n 30 --no-pager
+sudo journalctl -u ewb-local-ai-crud.service -f
 ```
 
 ## Learning Outcomes
 
-- Building RESTful APIs with FastAPI
-- Implementing database-backed CRUD operations
-- Integrating local open-source language models
-- Persisting AI question and answer history
-- Deploying and managing Linux services using systemd
-- Testing APIs through Swagger UI
+- Developed REST APIs using FastAPI.
+- Implemented CRUD operations with SQLite.
+- Integrated a local Large Language Model using Ollama.
+- Tested APIs using Swagger UI.
+- Implemented HTTP error handling.
+- Configured and managed a Linux systemd service.
+- Practiced API deployment and debugging using WSL.
 
-## Project Purpose
+## Internship
 
-This project was developed as part of the **EWB EduTech Python with AI Internship** to demonstrate backend API development, local AI integration, database persistence, and Linux service deployment.
+**EWB EduTech – Python with AI Internship**
+
+Batch: 4
+
+Project: Student CRUD & Local AI Powered API
+
+## Author
+
+Swapnika Mohanty
+
+B.Tech – Computer Science and Engineering
